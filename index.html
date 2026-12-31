@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#790f2b">
+<title>For Misti — Happy New Year 2027 ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#790f2b;--red:#a51d3d;--rose:#d9a0a5;--gold:#c99b62;--cream:#fffaf8;--ink:#512331;--muted:#8d6870}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Montserrat,Arial,sans-serif;overflow:hidden}button{font:inherit}.serif{font-family:"Cormorant Garamond",Georgia,serif}.script{font-family:"Great Vibes",cursive}
+#opening{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:25px;background:radial-gradient(circle at 50% 35%,#fff8f4 0,#f7e5e3 48%,#e7c4c3 100%);transition:opacity .9s,visibility .9s}
+#opening.closed{opacity:0;visibility:hidden;pointer-events:none}.intro-card{max-width:680px;width:100%;padding:clamp(28px,6vw,64px) 24px;border:1px solid #c99b6280;outline:1px solid #c99b6240;outline-offset:9px;background:#fffaf8d9;box-shadow:0 25px 80px #6d24301c;position:relative}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.65rem;color:#a66d70}.intro-card h1{font:clamp(2.8rem,8vw,5.4rem)/1.05 "Great Vibes",cursive;color:var(--wine);margin:22px 0 12px}.intro-card p{font:1.15rem "Cormorant Garamond",serif;color:#81545c;margin:0 0 28px}.seal{font-size:2rem;color:var(--gold);margin-bottom:12px}
+.primary-btn,.nav-btn,.forever-btn{border:0;cursor:pointer;color:white;background:linear-gradient(120deg,#7d102e,#b52b4c);padding:14px 25px;border-radius:999px;box-shadow:0 8px 24px #8e183b35;transition:transform .25s,box-shadow .25s}.primary-btn:hover,.nav-btn:hover,.forever-btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px #8e183b50}.primary-btn{font-size:.78rem;letter-spacing:.08em}
+#app{height:100svh;display:flex;flex-direction:column;opacity:0;transition:opacity .8s}#app.ready{opacity:1}
+.topbar{height:68px;flex:0 0 68px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,5vw,65px);border-bottom:1px solid #c99b6238;background:#fffaf8e8;z-index:3}.brand{font:1.8rem "Great Vibes",cursive;color:var(--wine)}.top-actions{display:flex;align-items:center;gap:14px}.music-btn{border:1px solid #c99b6280;background:#fff;border-radius:30px;padding:9px 13px;color:var(--wine);font-size:.72rem;cursor:pointer}.music-note{font-size:1rem;margin-right:5px}
+main{flex:1;min-height:0;position:relative;overflow:hidden}.layer{position:absolute;inset:0;overflow-y:auto;display:none;opacity:0;transform:translateY(18px);padding:clamp(22px,4vh,45px) 20px 110px;transition:opacity .55s,transform .55s;background:radial-gradient(ellipse at 50% 0,#fff 0,#fffaf8 58%,#f8eeeb 100%)}.layer.active{display:block}.layer.visible{opacity:1;transform:translateY(0)}
+.content{max-width:960px;margin:0 auto;text-align:center}.kicker{font-size:.62rem;text-transform:uppercase;letter-spacing:.34em;color:#b27c7e;margin:2px 0 10px}.layer h2{font:clamp(2.5rem,6vw,4.4rem)/1.05 "Great Vibes",cursive;color:var(--wine);font-weight:400;margin:0 0 22px}.photo-wrap{position:relative;width:min(340px,75vw);margin:0 auto 24px;padding:10px;background:linear-gradient(135deg,#f5dfc3,#b98050,#f9e8ce,#a66d45);box-shadow:0 15px 45px #70203924;transform:rotate(-1deg)}.photo-wrap:before{content:"";position:absolute;inset:4px;border:1px solid #fff9;pointer-events:none;z-index:1}.photo-wrap img{display:block;width:100%;height:clamp(250px,39vh,390px);object-fit:cover;background:#f2e2df}.photo-wrap.couple{width:min(480px,86vw);transform:rotate(1deg)}.photo-wrap.couple img{height:clamp(220px,34vh,330px)}.photo-wrap.polaroid{background:#fff;padding:12px 12px 35px;box-shadow:0 16px 42px #70203926}.photo-wrap.polaroid:before{display:none}.photo-wrap.polaroid img{height:clamp(230px,36vh,340px)}
+.photo-placeholder{position:absolute;inset:10px;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#94666a;background:linear-gradient(145deg,#f8e9e6,#ead2ce);font-size:.75rem;letter-spacing:.08em;padding:20px}.photo-placeholder strong{font:2rem "Great Vibes",cursive;color:var(--wine)}.photo-wrap img.broken{display:none}.photo-wrap img.broken+.photo-placeholder{display:flex}
+.shayari{max-width:650px;margin:18px auto 0;font:clamp(1.22rem,2.5vw,1.65rem)/1.55 "Cormorant Garamond",serif;color:#71424c;white-space:pre-line}.ornament{color:var(--gold);font-size:1.1rem;letter-spacing:.6em;margin:18px 0}
+.navbar{position:absolute;bottom:0;left:0;right:0;z-index:4;padding:13px 20px max(15px,env(safe-area-inset-bottom));background:linear-gradient(0deg,#fffaf8 72%,#fffaf800);display:flex;justify-content:center;align-items:center;gap:18px}.nav-btn{padding:11px 20px;font-size:.72rem;min-width:105px}.nav-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}.progress{display:flex;align-items:center;gap:9px;color:#98636d;font-size:.72rem;min-width:48px;justify-content:center}.progress-track{width:72px;height:3px;background:#ead4d0;border-radius:9px;overflow:hidden}.progress-fill{height:100%;width:20%;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .4s}
+.petal{position:fixed;top:-30px;z-index:2;pointer-events:none;color:#c85c72;opacity:.65;animation:fall linear forwards}.heart{position:fixed;z-index:2;pointer-events:none;color:#c45a70;animation:floatUp 5s ease-in forwards;opacity:0}.sparkle{position:fixed;width:4px;height:4px;border-radius:50%;background:#d7a96e;box-shadow:0 0 9px 3px #e7c68a;z-index:1;pointer-events:none;animation:twinkle 2.8s ease-in-out infinite}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(540deg);opacity:0}}@keyframes floatUp{0%{transform:translateY(20px) scale(.6);opacity:0}15%{opacity:.8}100%{transform:translateY(-100px) scale(1.2);opacity:0}}@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.4)}}
+.final-layer{background:radial-gradient(ellipse at 50% 20%,#a82b4a 0,#790f2b 48%,#48091d 100%);color:#fff5f1}.final-layer .kicker{color:#e9c5a0}.final-layer h2{color:#ffe9d6}.final-card{max-width:780px;margin:10px auto 0;padding:clamp(28px,5vw,58px) clamp(20px,5vw,55px);border:1px solid #d9b17b99;outline:1px solid #d9b17b40;outline-offset:8px;background:#4d0a1b55;box-shadow:0 20px 70px #26000e50}.final-message{font:clamp(1.15rem,2.8vw,1.7rem)/1.9 "Cormorant Garamond",serif;white-space:pre-line;color:#fff6ef;min-height:180px}.type-cursor{display:inline-block;width:2px;height:1.1em;background:#f0c68c;vertical-align:middle;animation:blink .8s steps(2) infinite}@keyframes blink{50%{opacity:0}}.glow-heart{font-size:2.4rem;margin:20px 0 10px;animation:heartbeat 1.35s ease-in-out infinite;filter:drop-shadow(0 0 12px #ff9db4)}@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+.forever-btn{margin-top:18px;background:linear-gradient(120deg,#e6c08d,#b97c4a);color:#4d1422;font-weight:600}.signature{font:2rem "Great Vibes",cursive;color:#edc9a8;margin-top:14px}
+@media(max-width:560px){.topbar{height:58px;flex-basis:58px}.brand{font-size:1.55rem}.music-btn{padding:8px 10px}.navbar{gap:9px}.nav-btn{min-width:88px;padding:11px 12px}.progress-track{width:45px}.layer{padding-top:28px}.final-message{min-height:210px}.intro-card{outline-offset:5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="opening">
+  <div class="intro-card">
+    <div class="seal">✧ ❀ ✧</div><div class="eyebrow">A little love, wrapped in a new year</div>
+    <h1>Someone has a special surprise for you, Misti ❤️</h1>
+    <p>Five little pages. One very big love.</p>
+    <button class="primary-btn" id="openBtn">Open Your Surprise 💌</button>
+  </div>
+</div>
+<div id="app">
+<header class="topbar"><div class="brand">A Love Story for Misti</div><div class="top-actions"><button class="music-btn" id="musicBtn" aria-label="Toggle music"><span class="music-note">♫</span><span id="musicLabel">Play music</span></button></div></header>
+<audio id="bgMusic" loop preload="auto">
+  <source src="Alfazz.mp3" type="audio/mpeg">
+  Your browser does not support audio playback.
+</audio>
+<main>
+<section class="layer active" data-layer="0"><div class="content">
+<div class="kicker">A new year, a little note for you</div><h2>Happy New Year, My Mishti ❤️</h2>
+<div class="photo-wrap"><img src="SOLO2.jpeg" alt="Misti's solo photo" onerror="this.classList.add('broken')"><div class="photo-placeholder"><strong>Your beautiful smile</strong><span>Replace with Misti's solo photo</span><span>SOLO2.jpeg</span></div></div>
+<div class="ornament">✧ ❀ ♡ ❀ ✧</div>
+<p class="shayari">Teri muskurahat meri pehchaan ban gayi,
+Teri khushi meri jaan ban gayi.
+Naye saal ki har subah bas yahi dua hai,
+Tu meri rahe aur teri har khushi meri ban jaaye.</p>
+</div></section>
+<section class="layer" data-layer="1"><div class="content">
+<div class="kicker">Every moment is better with you</div><h2>Our Beautiful Togetherness</h2>
+<div class="photo-wrap couple polaroid"><img src="COUPLE1.jpeg" alt="Our couple photograph" onerror="this.classList.add('broken')"><div class="photo-placeholder"><strong>Us, together</strong><span>Replace with your couple photo</span><span>COUPLE1.jpeg</span></div></div>
+<div class="ornament">♡ &nbsp; ✧ &nbsp; ♡</div>
+<p class="shayari">Na chaand ki chahat hai, na sitaaron ki farmaish,
+Bas har janam mein chahiye mujhe teri hi khwahish.
+Har saal, har pal, har kahaani mein,
+Bas tu rahe meri zindagaani mein.</p>
+</div></section>
+<section class="layer" data-layer="2"><div class="content">
+<div class="kicker">My favourite view, always</div><h2>Just You, My Favourite Person</h2>
+<div class="photo-wrap"><img src="SOLO4.jpeg" alt="Another solo photo of Misti" onerror="this.classList.add('broken')"><div class="photo-placeholder"><strong>My favourite person</strong><span>Replace with another solo photo</span><span>SOLO4.jpeg</span></div></div>
+<div class="ornament">✧ ♡ ✧</div>
+<p class="shayari">Tujhe dekhu toh har lamha khaas lagta hai,
+Tere saath har sapna paas lagta hai.
+Tu saath rahe toh kya kami hai zindagi mein,
+Tere bina har mausam udaas lagta hai.</p>
+</div></section>
+<section class="layer" data-layer="3"><div class="content">
+<div class="kicker">Little moments, forever memories</div><h2>Our Story, Our Memories</h2>
+<div class="photo-wrap couple polaroid"><img src="COUPLE3.jpeg" alt="Another photograph of us together" onerror="this.classList.add('broken')"><div class="photo-placeholder"><strong>A memory to keep</strong><span>Replace with another couple photo</span><span>COUPLE3.jpeg</span></div></div>
+<div class="ornament">❀ &nbsp; ♡ &nbsp; ❀</div>
+<p class="shayari">Thodi si nok-jhok, thoda sa pyaar,
+Tere saath khoobsurat hai mera har intezaar.
+Yeh kahaani yunhi chalti rahe,
+Har saal mohabbat aur gehri hoti rahe.</p>
+</div></section>
+<section class="layer final-layer" data-layer="4"><div class="content">
+<div class="kicker">And this is my favourite promise</div><h2>Our Forever Story ❤️</h2>
+<div class="final-card"><div class="final-message" id="finalMessage"></div><span class="type-cursor" id="cursor"></span><div class="glow-heart" id="glowHeart">❤️</div><div class="signature">Forever yours, with all my love</div><button class="forever-btn" id="foreverBtn">Forever &amp; Always ❤️</button></div>
+</div></section>
+</main>
+<nav class="navbar" aria-label="Love story navigation"><button class="nav-btn" id="prevBtn" disabled>← Previous</button><div class="progress"><span id="progressText">1/5</span><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div><button class="nav-btn" id="nextBtn">Next →</button></nav>
+</div>
+<script>
+(() => {
+ const opening=document.getElementById('opening'),app=document.getElementById('app');
+ const layers=[...document.querySelectorAll('.layer')],prev=document.getElementById('prevBtn'),next=document.getElementById('nextBtn');
+ const progressText=document.getElementById('progressText'),progressFill=document.getElementById('progressFill');
+ let current=0, audioCtx=null, musicOn=false, melodyTimer=null, noteIndex=0;
+ const exactMessage="After plenty of arguments, outbursts, moments of sulking and making up, and countless stories shared with so much affection, we’ve stepped into 2027... I hope we can spend our entire lives just like this... I love you 😘\n\nHappy New Year 2027, Misti ❤️"
+ let typingTimer=null,typed=false;
+ function showLayer(index){
+   current=Math.max(0,Math.min(4,index));
+   layers.forEach((layer,i)=>{layer.classList.toggle('active',i===current);layer.classList.remove('visible')});
+   requestAnimationFrame(()=>layers[current].classList.add('visible'));
+   prev.disabled=current===0;next.disabled=current===4;
+   progressText.textContent=`${current+1}/5`;progressFill.style.width=`${(current+1)*20}%`;
+   if(current===4) startTyping();
+   else {clearInterval(typingTimer)}
+   if(current===2||current===4) burstHearts(7);
+ }
+ function startTyping(){
+   if(typed)return;typed=true;
+   const target=document.getElementById('finalMessage'),cursor=document.getElementById('cursor');
+   let i=0;target.textContent='';
+   typingTimer=setInterval(()=>{target.textContent+=exactMessage.charAt(i);i++;if(i>=exactMessage.length){clearInterval(typingTimer);cursor.style.display='none';burstHearts(18)}},48);
+ }
+ document.getElementById('openBtn').addEventListener('click',async()=>{
+   opening.classList.add('closed');
+   app.classList.add('ready');
+   document.body.style.overflow='hidden';
+   showLayer(0);
+   startDecorations();
+
+   // Playback begins from this click, which browsers allow as a user gesture.
+   bgMusic.volume=0.4;
+   try{
+     await bgMusic.play();
+     musicOn=true;
+     document.getElementById('musicLabel').textContent='Mute music';
+     document.getElementById('musicBtn').setAttribute('aria-label','Mute music');
+   }catch(error){
+     document.getElementById('musicLabel').textContent='Play music';
+     console.warn('Add Alfazz.mp3 beside this HTML file to enable background music.',error);
+   }
+ });
+ prev.addEventListener('click',()=>showLayer(current-1));next.addEventListener('click',()=>showLayer(current+1));
+ document.getElementById('foreverBtn').addEventListener('click',()=>{burstHearts(28);});
+ document.addEventListener('keydown',e=>{if(!opening.classList.contains('closed'))return;if(e.key==='ArrowRight')showLayer(current+1);if(e.key==='ArrowLeft')showLayer(current-1)});
+ // Background music starts after the visitor presses the opening surprise button.
+ const bgMusic = document.getElementById('bgMusic');
+ async function toggleMusic(){
+   try{
+     if(bgMusic.paused){
+       bgMusic.volume=0.4;
+       await bgMusic.play();
+       musicOn=true;
+       document.getElementById('musicLabel').textContent='Mute music';
+       document.getElementById('musicBtn').setAttribute('aria-label','Mute music');
+     }else{
+       bgMusic.pause();
+       musicOn=false;
+       document.getElementById('musicLabel').textContent='Play music';
+       document.getElementById('musicBtn').setAttribute('aria-label','Play music');
+     }
+   }catch(err){
+     document.getElementById('musicLabel').textContent='Music unavailable';
+     console.error('Unable to play Alfazz.mp3:',err);
+   }
+ }
+ document.getElementById('musicBtn').addEventListener('click',toggleMusic);
+ function burstHearts(count){
+   for(let i=0;i<count;i++){const el=document.createElement('span');el.className='heart';el.textContent=Math.random()>.35?'♥':'♡';el.style.left=(8+Math.random()*84)+'vw';el.style.top=(45+Math.random()*40)+'vh';el.style.fontSize=(12+Math.random()*20)+'px';el.style.animationDelay=(Math.random()*.7)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),5700)}
+ }
+ let decorStarted=false;
+ function startDecorations(){
+  if(decorStarted)return;decorStarted=true;
+  setInterval(()=>{const p=document.createElement('span');p.className='petal';p.textContent=Math.random()>.5?'✿':'♥';p.style.left=Math.random()*100+'vw';p.style.fontSize=(10+Math.random()*13)+'px';p.style.setProperty('--drift',(Math.random()*150-75)+'px');p.style.animationDuration=(7+Math.random()*7)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),14500)},650);
+  for(let i=0;i<22;i++){const s=document.createElement('i');s.className='sparkle';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.animationDelay=(Math.random()*3)+'s';document.body.appendChild(s)}
+  setInterval(()=>{if(Math.random()>.45)burstHearts(1)},1800);
+ }
+})();
+</script>
+</body>
+</html>
